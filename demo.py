@@ -29,7 +29,7 @@ PAGE = r"""<!doctype html>
 </main><script>
 const input=document.querySelector('#photo'),preview=document.querySelector('#preview'),button=document.querySelector('#run'),result=document.querySelector('#result');
 input.addEventListener('change',()=>{const f=input.files[0];button.disabled=!f;if(!f)return;preview.src=URL.createObjectURL(f);preview.style.display='block';result.innerHTML='<div class="empty">Ready. Run one-image check.</div>';});
-button.addEventListener('click',async()=>{const file=input.files[0];if(!file)return;button.disabled=true;button.textContent='Checking…';result.innerHTML='<div class="empty">Running on CPU…</div>';try{const r=await fetch('/classify',{method:'POST',headers:{'Content-Type':file.type||'application/octet-stream'},body:file});const data=await r.json();if(!r.ok)throw new Error(data.error||'Could not read that image.');const cls=document.createElement('div');cls.className='label';cls.textContent=data.class;const action=document.createElement('div');action.className='action '+(data.action==='RECORD'?'record':'');action.textContent=data.action;const conf=document.createElement('div');conf.className='confidence';conf.textContent='Confidence: '+(data.confidence*100).toFixed(1)+'%';result.replaceChildren(cls,action,conf);}catch(e){result.textContent=e.message;}finally{button.disabled=false;button.textContent='Run one-image check';}});
+button.addEventListener('click',async()=>{const file=input.files[0];if(!file)return;if(file.size>12*1024*1024){result.textContent='Choose an image smaller than 12 MiB.';return;}button.disabled=true;button.textContent='Checking…';result.innerHTML='<div class="empty">Running on CPU…</div>';try{const r=await fetch('/classify',{method:'POST',headers:{'Content-Type':file.type||'application/octet-stream'},body:file});const data=await r.json();if(!r.ok)throw new Error(data.error||'Could not read that image.');const cls=document.createElement('div');cls.className='label';cls.textContent=data.class;const action=document.createElement('div');action.className='action '+(data.action==='RECORD'?'record':'');action.textContent=data.action;const conf=document.createElement('div');conf.className='confidence';conf.textContent='Confidence: '+(data.confidence*100).toFixed(1)+'%';result.replaceChildren(cls,action,conf);}catch(e){result.textContent=e.message;}finally{button.disabled=false;button.textContent='Run one-image check';}});
 </script></body></html>"""
 
 
@@ -52,7 +52,19 @@ class Handler(BaseHTTPRequestHandler):
             return
         try:
             size = int(self.headers.get("Content-Length", "0"))
-            if size <= 0 or size > MAX_UPLOAD_BYTES:
+            if size <= 0:
+                self.reply(400, {"error": "Choose an image smaller than 12 MiB."})
+                return
+            if size > MAX_UPLOAD_BYTES:
+                # Drain the request before replying so the client can receive
+                # the 413 response without its still-uploading body resetting
+                # the connection.
+                remaining = size
+                while remaining:
+                    chunk = self.rfile.read(min(64 * 1024, remaining))
+                    if not chunk:
+                        break
+                    remaining -= len(chunk)
                 self.reply(413, {"error": "Choose an image smaller than 12 MiB."})
                 return
             raw = self.rfile.read(size)
