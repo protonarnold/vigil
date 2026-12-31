@@ -1,0 +1,15 @@
+{
+  "record_threshold": 0.30889809131622314,
+  "input_size": 128,
+  "classes": [
+    "cat",
+    "chicken",
+    "cow",
+    "dog",
+    "elephant",
+    "horse",
+    "sheep",
+    "squirrel"
+  ],
+  "decision_rule": "RECORD if max-softmax confidence is below the familiar-validation threshold"
+}

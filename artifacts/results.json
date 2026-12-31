@@ -1,0 +1,150 @@
+{
+  "dataset": "Rapidata/Animals-10",
+  "seed": 2027,
+  "epochs": 4,
+  "input_size": 128,
+  "device": "cpu",
+  "experiments": [
+    {
+      "accuracy": 0.590566037735849,
+      "macro_f1": 0.5275381600926081,
+      "threshold": 0.30889809131622314,
+      "familiar_unnecessary_record_pct": 9.735849056603774,
+      "unfamiliar_missed_pct": 88.55796735655392,
+      "familiar_test_count": 2650,
+      "unfamiliar_test_count": 5943,
+      "mean_cpu_ms_per_image": 2.2923339996486902,
+      "name": "scratch_baseline",
+      "augmentation": "none",
+      "validation_record_rate_pct": 10.011376564277588,
+      "best_val_loss": 1.1896388060132528,
+      "parameters": 79960
+    },
+    {
+      "accuracy": 0.5754716981132075,
+      "macro_f1": 0.5267759339864079,
+      "threshold": 0.2859535813331604,
+      "familiar_unnecessary_record_pct": 10.264150943396226,
+      "unfamiliar_missed_pct": 87.93538616860171,
+      "familiar_test_count": 2650,
+      "unfamiliar_test_count": 5943,
+      "mean_cpu_ms_per_image": 2.1619080001255497,
+      "name": "scratch_horizontal_flip",
+      "augmentation": "horizontal_flip_p=0.5",
+      "validation_record_rate_pct": 10.011376564277588,
+      "best_val_loss": 1.231268629957249,
+      "parameters": 79960
+    }
+  ],
+  "final_model": "scratch_baseline",
+  "record_threshold": 0.30889809131622314,
+  "threshold_rule": "10th percentile of familiar validation max-softmax confidence; unknown classes never consulted",
+  "brightness_test": [
+    {
+      "brightness_multiplier": 0.25,
+      "accuracy": 0.11735849056603774,
+      "macro_f1": 0.08445268311387474
+    },
+    {
+      "brightness_multiplier": 0.5,
+      "accuracy": 0.3139622641509434,
+      "macro_f1": 0.2561077987662617
+    },
+    {
+      "brightness_multiplier": 0.75,
+      "accuracy": 0.5003773584905661,
+      "macro_f1": 0.4366343148065258
+    },
+    {
+      "brightness_multiplier": 1.0,
+      "accuracy": 0.590566037735849,
+      "macro_f1": 0.5275381600926081
+    }
+  ],
+  "night_shift_simulation": {
+    "label": "SIMULATION, not a field deployment",
+    "stream_total": 525,
+    "familiar_events": 500,
+    "unfamiliar_events": 25,
+    "recordings_saved": 55,
+    "familiar_recordings_saved_unnecessarily": 54,
+    "unfamiliar_events_recorded": 1,
+    "unfamiliar_events_missed": 24
+  },
+  "mistakes": {
+    "familiar_recorded": {
+      "row_id": 1699,
+      "true_class": "cat",
+      "predicted_class": "dog",
+      "confidence": 0.3071436882019043
+    },
+    "unfamiliar_missed": {
+      "row_id": 0,
+      "true_class": "butterfly",
+      "predicted_class": "dog",
+      "confidence": 0.41546741127967834
+    }
+  },
+  "confused_test_examples": [
+    {
+      "row_id": 1613,
+      "true_class": "cat",
+      "predicted_class": "dog",
+      "note": "The crop/pose/background resembles the predicted class; inspect the displayed image."
+    },
+    {
+      "row_id": 1628,
+      "true_class": "cat",
+      "predicted_class": "squirrel",
+      "note": "The crop/pose/background resembles the predicted class; inspect the displayed image."
+    },
+    {
+      "row_id": 1629,
+      "true_class": "cat",
+      "predicted_class": "dog",
+      "note": "The crop/pose/background resembles the predicted class; inspect the displayed image."
+    },
+    {
+      "row_id": 1630,
+      "true_class": "cat",
+      "predicted_class": "squirrel",
+      "note": "The crop/pose/background resembles the predicted class; inspect the displayed image."
+    },
+    {
+      "row_id": 1631,
+      "true_class": "cat",
+      "predicted_class": "dog",
+      "note": "The crop/pose/background resembles the predicted class; inspect the displayed image."
+    },
+    {
+      "row_id": 1634,
+      "true_class": "cat",
+      "predicted_class": "dog",
+      "note": "The crop/pose/background resembles the predicted class; inspect the displayed image."
+    }
+  ],
+  "size_accuracy": [
+    {
+      "representation": "float32 final checkpoint",
+      "weights_bytes": 323672,
+      "weights_mib": 0.30867767333984375,
+      "familiar_test_accuracy": 0.590566037735849,
+      "familiar_test_macro_f1": 0.5275381600926081,
+      "size_reduction_percent_vs_float32": 0.0,
+      "note": "Full precision checkpoint, measured on the familiar test set."
+    },
+    {
+      "representation": "symmetric int8 weight-only storage",
+      "weights_bytes": 82488,
+      "weights_mib": 0.07866668701171875,
+      "familiar_test_accuracy": 0.5886792452830188,
+      "familiar_test_macro_f1": 0.5254812691371511,
+      "size_reduction_percent_vs_float32": 74.51494105143479,
+      "note": "One scale per tensor; weights are dequantized to float32 at load time, so this measures storage reduction, not int8 compute speed."
+    }
+  ],
+  "mistake_explanations": {
+    "familiar_recorded": "Dataset row 1699 is a very tight, dim crop with much of the cat face hidden in shadow and furniture. The model predicts dog at 0.3071, just below the validation threshold, so it is safely recorded.",
+    "unfamiliar_missed": "Dataset row 0 is a small decorative butterfly collage on a pale background. The closed-set classifier predicts dog at 0.4155, above the threshold, so it is skipped; this shows its unfamiliar-animal overconfidence."
+  }
+}

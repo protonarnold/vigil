@@ -1,0 +1,3 @@
+representation,weights_bytes,weights_mib,familiar_test_accuracy,familiar_test_macro_f1,size_reduction_percent_vs_float32,note
+float32 final checkpoint,323672,0.30867767333984375,0.590566037735849,0.5275381600926081,0.0,"Full precision checkpoint, measured on the familiar test set."
+symmetric int8 weight-only storage,82488,0.07866668701171875,0.5886792452830188,0.5254812691371511,74.51494105143479,"One scale per tensor; weights are dequantized to float32 at load time, so this measures storage reduction, not int8 compute speed."

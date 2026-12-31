@@ -1,0 +1,26 @@
+{
+  "scales": {
+    "features.0.weight": 0.0018277363045009103,
+    "features.1.weight": 0.008762969745425727,
+    "features.1.bias": 0.0011317056464398001,
+    "features.1.running_mean": 0.001082487463012455,
+    "features.1.running_var": 0.004162096132443646,
+    "features.4.weight": 0.001657940271332508,
+    "features.5.weight": 0.008453568135659525,
+    "features.5.bias": 0.0013417612145266195,
+    "features.5.running_mean": 0.015242433923435963,
+    "features.5.running_var": 0.009349330203739677,
+    "features.8.weight": 0.001557387235596424,
+    "features.9.weight": 0.008758474522688258,
+    "features.9.bias": 0.0020689619338418556,
+    "features.9.running_mean": 0.01555400195084219,
+    "features.9.running_var": 0.024382651321531282,
+    "features.12.weight": 0.0013641979046693938,
+    "features.13.weight": 0.010208072624807283,
+    "features.13.bias": 0.001178199381340207,
+    "features.13.running_mean": 0.018147365314753975,
+    "features.13.running_var": 0.01678780495651125,
+    "classifier.weight": 0.002584023973134559,
+    "classifier.bias": 0.0004883715369569973
+  }
+}
