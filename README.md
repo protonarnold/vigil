@@ -56,6 +56,8 @@ The notebook runs two from-scratch models on the same fixed split: (1) the small
 | Scratch baseline | 1.1896 | 59.06% | 52.75% | 9.74% | 88.56% | 2.29 |
 | Scratch + horizontal flip | 1.2313 | 57.55% | 52.68% | 10.26% | 87.94% | 2.16 |
 
+![Training loss and validation accuracy curves](artifacts/training_curves.png)
+
 The validation-only threshold for the selected baseline was `0.3089`. The test reveals a serious limitation: the closed-set softmax model is overconfident on these unfamiliar images, so it missed 88.56% of butterfly/spider test events at this operating point. The experiment is honest and reproducible, but this result is not suitable for unsupervised farm deployment. Horizontal flips did not improve validation loss or familiar test accuracy, so the baseline was selected without looking at unfamiliar test performance.
 
 Example errors from the selected baseline:
