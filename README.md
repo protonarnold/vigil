@@ -47,6 +47,16 @@ python inference.py path/to/camera_frame.jpg
 
 The program prints a class (or `unfamiliar`), its max-softmax confidence, and `RECORD` or `SKIP`. Each input is center-cropped and resized to one 128×128 RGB tensor. Inference is offline on CPU.
 
+## Interactive demo
+
+For a simple local browser demo, run:
+
+```bash
+python demo.py
+```
+
+Open `http://127.0.0.1:8000/`, choose one photo, and click **Run one-image check**. The page uses the same model and threshold as `inference.py`; it binds only to localhost and sends the photo only to that local process. Press `Ctrl+C` in the terminal to stop the demo.
+
 ## Experiments and results
 
 The notebook runs two from-scratch models on the same fixed split: (1) the small CNN without augmentation and (2) the identical CNN with horizontal-flip augmentation as its only change. The checkpoint with lower familiar validation loss is selected as final. The RECORD threshold is the 10th percentile of max-softmax confidence on familiar validation images; this targets about 10% unnecessary familiar recordings on validation. Butterfly and spider are never used for training, validation, threshold selection, or model selection.

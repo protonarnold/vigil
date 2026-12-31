@@ -24,8 +24,11 @@ def classify(image_path: str | Path):
     state = load_file(str(WEIGHTS_PATH), device="cpu")
     model.load_state_dict(state)
     model.eval()
-    with Image.open(image_path) as source:
-        tensor = preprocess_image(source)
+    if isinstance(image_path, Image.Image):
+        tensor = preprocess_image(image_path)
+    else:
+        with Image.open(image_path) as source:
+            tensor = preprocess_image(source)
     # A one-item batch is the model's maximum supported inference batch.
     with torch.inference_mode():
         probabilities = torch.softmax(model(tensor.unsqueeze(0)), dim=1)[0]
